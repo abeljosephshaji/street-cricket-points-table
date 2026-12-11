@@ -1,0 +1,112 @@
+{
+  "tournamentName": "Gully Premier League 2026",
+  "subtitle": "Street Cricket · 8-Over Tennis Ball Championship",
+  "teams": [
+    "Banyan Blasters",
+    "Chai Strikers",
+    "Chowk Chargers",
+    "Gully Giants",
+    "Terrace Titans"
+  ],
+  "matches": [
+    {
+      "id": 1,
+      "date": "2026-11-02",
+      "venue": "Banyan Chowk",
+      "teamA": "Banyan Blasters",
+      "scoreA": 82,
+      "teamB": "Chai Strikers",
+      "scoreB": 76
+    },
+    {
+      "id": 2,
+      "date": "2026-11-03",
+      "venue": "Old Post Office Lane",
+      "teamA": "Chowk Chargers",
+      "scoreA": 68,
+      "teamB": "Gully Giants",
+      "scoreB": 74
+    },
+    {
+      "id": 3,
+      "date": "2026-11-05",
+      "venue": "Banyan Chowk",
+      "teamA": "Chai Strikers",
+      "scoreA": 91,
+      "teamB": "Chowk Chargers",
+      "scoreB": 91
+    },
+    {
+      "id": 4,
+      "date": "2026-11-07",
+      "venue": "Water Tank Ground",
+      "teamA": "Gully Giants",
+      "scoreA": 65,
+      "teamB": "Banyan Blasters",
+      "scoreB": 79
+    },
+    {
+      "id": 5,
+      "date": "2026-11-09",
+      "venue": "Station Road Gully",
+      "teamA": "Chai Strikers",
+      "scoreA": 88,
+      "teamB": "Gully Giants",
+      "scoreB": 70
+    },
+    {
+      "id": 6,
+      "date": "2026-11-11",
+      "venue": "Old Post Office Lane",
+      "teamA": "Banyan Blasters",
+      "scoreA": 60,
+      "teamB": "Chowk Chargers",
+      "scoreB": 72
+    },
+    {
+      "id": 7,
+      "date": "2026-11-14",
+      "venue": "Water Tank Ground",
+      "teamA": "Gully Giants",
+      "scoreA": 84,
+      "teamB": "Chai Strikers",
+      "scoreB": 80
+    },
+    {
+      "id": 8,
+      "date": "2026-11-16",
+      "venue": "Banyan Chowk",
+      "teamA": "Chowk Chargers",
+      "scoreA": 75,
+      "teamB": "Banyan Blasters",
+      "scoreB": 71
+    },
+    {
+      "id": 9,
+      "date": "2026-11-18",
+      "venue": "Station Road Gully",
+      "teamA": "Banyan Blasters",
+      "scoreA": 86,
+      "teamB": "Gully Giants",
+      "scoreB": 76
+    },
+    {
+      "id": 10,
+      "date": "2026-11-20",
+      "venue": "Banyan Chowk",
+      "teamA": "Chai Strikers",
+      "scoreA": 78,
+      "teamB": "Chowk Chargers",
+      "scoreB": 70
+    },
+    {
+      "id": 11,
+      "date": "2026-11-22",
+      "venue": "Water Tank Ground",
+      "teamA": "Banyan Blasters",
+      "scoreA": 82,
+      "teamB": "Gully Giants",
+      "scoreB": null
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Street Cricket Tournament — Points Table</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🏏</div>
+        <div>
+          <h1 id="tournament-title">Street Cricket Tournament</h1>
+          <p id="tournament-subtitle" class="subtitle">Loading tournament data…</p>
+        </div>
+      </div>
+
+      <div id="visitor-banner" class="visitor-banner hidden" aria-live="polite">
+        <div class="visitor-info">
+          <span class="visitor-greeting">Hi, <strong id="visitor-name-display"></strong></span>
+          <span class="visitor-team-pill">★ <span id="visitor-team-display"></span></span>
+        </div>
+        <button type="button" id="edit-profile-btn" class="btn btn-ghost btn-sm">Change</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-content">
+    <div id="load-error" class="alert alert-error hidden" role="alert"></div>
+
+    <section class="stats-grid" aria-label="Tournament summary">
+      <article class="stat-card">
+        <span class="stat-label">Teams</span>
+        <strong id="stat-teams" class="stat-value">—</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Matches Counted</span>
+        <strong id="stat-counted" class="stat-value">—</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">No Data Matches</span>
+        <strong id="stat-nodata" class="stat-value">—</strong>
+      </article>
+      <article class="stat-card">
+        <span class="stat-label">Table Leader</span>
+        <strong id="stat-leader" class="stat-value stat-value-text">—</strong>
+      </article>
+    </section>
+
+    <section class="card" aria-labelledby="points-table-heading">
+      <div class="card-header">
+        <div>
+          <h2 id="points-table-heading">Points Table</h2>
+          <p class="card-subtitle">Calculated live from <code>matches.json</code></p>
+        </div>
+        <span class="legend-chip">W: 2 · T: 1 · L: 0</span>
+      </div>
+
+      <div class="table-wrap">
+        <table class="points-table">
+          <thead>
+            <tr>
+              <th scope="col" class="col-rank" title="Rank">#</th>
+              <th scope="col" class="col-team">Team</th>
+              <th scope="col" class="col-num" title="Matches Played">P</th>
+              <th scope="col" class="col-num" title="Won">W</th>
+              <th scope="col" class="col-num" title="Lost">L</th>
+              <th scope="col" class="col-num" title="Tied">T</th>
+              <th scope="col" class="col-num" title="Run Difference (Runs Scored minus Runs Conceded)">RD</th>
+              <th scope="col" class="col-num col-pts" title="Points">Pts</th>
+            </tr>
+          </thead>
+          <tbody id="points-table-body">
+            <tr>
+              <td colspan="8" class="loading-cell">Loading standings…</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <footer class="table-footer">
+        <p>Sorted by <strong>Points</strong>, then <strong>Run Difference</strong> (runs scored &minus; runs conceded), then <strong>Team Name</strong>. Incomplete matches are marked <em>no data</em> and excluded.</p>
+      </footer>
+    </section>
+
+    <section class="card" aria-labelledby="matches-heading">
+      <div class="card-header matches-header">
+        <div>
+          <h2 id="matches-heading">Match Results</h2>
+          <p class="card-subtitle">All fixtures from the tournament schedule</p>
+        </div>
+        <div class="filter-group" role="tablist" aria-label="Filter matches">
+          <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+          <button type="button" class="filter-btn" data-filter="completed" role="tab" aria-selected="false">Completed</button>
+          <button type="button" class="filter-btn" data-filter="nodata" role="tab" aria-selected="false">No Data</button>
+        </div>
+      </div>
+
+      <div id="matches-list" class="matches-grid">
+        <p class="loading-cell">Loading matches…</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Plain HTML, CSS &amp; JS · Data stored in <code>matches.json</code></span>
+      <span>Visitor pick saved locally in your browser only</span>
+    </div>
+  </footer>
+
+  <!-- Two-step Visitor Onboarding Popup -->
+  <div id="visitor-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card">
+      <div class="modal-progress">
+        <span id="modal-step-label" class="step-pill">Step 1 of 2</span>
+        <div class="step-dots" aria-hidden="true">
+          <span id="dot-1" class="dot active"></span>
+          <span id="dot-2" class="dot"></span>
+        </div>
+      </div>
+
+      <!-- Step 1: Nickname -->
+      <form id="step-1-form" class="modal-step" novalidate>
+        <h2 id="modal-title">Welcome to the Gully!</h2>
+        <p class="modal-desc">Enter your nickname to personalize the tournament board.</p>
+
+        <label for="nickname-input" class="field-label">Your Nickname</label>
+        <input
+          id="nickname-input"
+          type="text"
+          class="text-input"
+          placeholder="e.g. Viru, Sunny, Captain"
+          maxlength="28"
+          autocomplete="nickname"
+          required
+        />
+        <p id="nickname-error" class="field-error hidden" role="alert">Please enter a nickname to continue.</p>
+
+        <div class="modal-actions modal-actions-end">
+          <button type="submit" class="btn btn-primary">Next &rarr;</button>
+        </div>
+      </form>
+
+      <!-- Step 2: Favourite Team -->
+      <form id="step-2-form" class="modal-step hidden" novalidate>
+        <h2>Pick Your Favourite Team</h2>
+        <p class="modal-desc">We&apos;ll highlight <span id="step2-nickname" class="inline-strong">your</span> team in the points table.</p>
+
+        <div id="team-picker-list" class="team-picker-list" role="radiogroup" aria-label="Favourite team"></div>
+        <p id="team-error" class="field-error hidden" role="alert">Please choose a team to continue.</p>
+
+        <div class="modal-actions">
+          <button type="button" id="back-step-btn" class="btn btn-ghost">&larr; Back</button>
+          <button type="submit" class="btn btn-primary">Show Table</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
